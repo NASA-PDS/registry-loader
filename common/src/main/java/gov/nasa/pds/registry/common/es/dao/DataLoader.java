@@ -265,6 +265,16 @@ public class DataLoader
      */
     public int loadBatch(List<String> data, Set<String> errorLidvids, Set<String> matchedIds, int retries) throws Exception
     {
+        return loadBatch(data, errorLidvids, matchedIds, retries, 0);
+    }
+
+    /**
+     * Load data, retrying on I/O errors. The delay grows with the number of retries already made,
+     * so every retry budget starts at the base delay and doubles per retry.
+     * @param attempt number of retries already made (0 for the first request)
+     */
+    private int loadBatch(List<String> data, Set<String> errorLidvids, Set<String> matchedIds, int retries, int attempt) throws Exception
+    {
         if(data == null || data.isEmpty()) return 0;
         if(data.size() % 2 != 0) throw new Exception("Data list size should be an even number.");
 
@@ -297,11 +307,11 @@ public class DataLoader
         catch(IOException ex)
         {
             if (retries > 0) {
-                long delay = retryBackoff.delayMillis(Math.max(0, defaultRequestRetries - retries));
+                long delay = retryBackoff.delayMillis(attempt);
                 log.warn("DataLoader.loadBatch() request failed ({} retries remaining), retrying in {} ms due to",
                     retries, delay, ex);
                 if (!Backoff.pause(delay)) throw ex;
-                return loadBatch(data, errorLidvids, matchedIds, retries - 1);
+                return loadBatch(data, errorLidvids, matchedIds, retries - 1, attempt + 1);
             }
             throw ex;
         }

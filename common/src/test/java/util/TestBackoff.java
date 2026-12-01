@@ -34,6 +34,26 @@ public class TestBackoff {
   }
 
   @Test
+  void delay_keepsDoublingBeyondThirtyBits() {
+    Backoff backoff = new Backoff(1L, Long.MAX_VALUE, 0.0);
+
+    assertEquals(1L << 30, backoff.delayMillis(30));
+    assertEquals(1L << 31, backoff.delayMillis(31));
+    assertEquals(1L << 40, new Backoff(1L, 1L << 40, 0.0).delayMillis(40));
+    assertEquals(1L << 62, backoff.delayMillis(62));
+    assertEquals(Long.MAX_VALUE, backoff.delayMillis(63));
+    assertEquals(Long.MAX_VALUE, backoff.delayMillis(64), "shift counts wrap in Java; must still cap");
+  }
+
+  @Test
+  void delay_shiftThatWrapsToPositive_isCappedNotWrapped() {
+    long base = (1L << 34) + (1L << 20);
+    Backoff backoff = new Backoff(base, Long.MAX_VALUE, 0.0);
+
+    assertEquals(Long.MAX_VALUE, backoff.delayMillis(30));
+  }
+
+  @Test
   void delay_negativeAttempt_treatedAsFirst() {
     Backoff backoff = new Backoff(1_000L, 30_000L, 0.0);
 
