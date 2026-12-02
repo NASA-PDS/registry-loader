@@ -186,7 +186,11 @@ public class ProductDao
             .setIndex(this.indexName);        
         try
         {
-            return new LidvidSet(client.performRequest(req).ids());
+            LidvidSet ids = new LidvidSet(client.performRequest(req).ids());
+            if (ids.lids().isEmpty() && ids.lidvids().isEmpty()) {
+              throw new IllegalStateException("Bundle " + bundleLidvid + " does not contain an ref_collection_lid(vid) information indicating a malformed bundle or corrupted DB");
+            }
+            return ids;
         }
         catch(ResponseException ex)
         {

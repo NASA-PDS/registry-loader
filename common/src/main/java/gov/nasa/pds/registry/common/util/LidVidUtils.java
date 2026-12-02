@@ -70,4 +70,8 @@ public class LidVidUtils
     {
         return col == null || col.isEmpty();
     }
+    
+    public static boolean isLidVid(String lidvid) {
+      return lidvid != null && lidvid.matches("(?s).*::\\d+\\.\\d+$");
+    }
 }
