@@ -106,11 +106,6 @@ POSSIBILITY OF SUCH DAMAGE.
           <groupId>com.sun.xml.bind</groupId>
           <artifactId>jaxb-impl</artifactId>
         </dependency>
-        <!-- dependency> should be loaded transitively from bind-api
-          <groupId>jakarta.activation</groupId>
-          <artifactId>jakarta.activation-api</artifactId>
-        </dependency -->
-        <!-- four artifacts for opensearch serverless -->
         <dependency>
           <groupId>org.apache.httpcomponents.client5</groupId>
           <artifactId>httpclient5</artifactId>

@@ -104,6 +104,7 @@
     </dependency>
     <!-- Registry Common library -->
     <dependency>
+      <!-- transative pickup bind-api, jaxb-imp, activation-api -->
       <groupId>gov.nasa.pds.registry-loader</groupId>
       <artifactId>registry-common</artifactId>
       <version>${project.version}</version>
@@ -114,19 +115,6 @@
       <artifactId>Saxon-HE</artifactId>
       <version>12.9</version>
     </dependency>
-    <!-- three (3) artifacts for complete configuration parsing -->
-    <!-- dependency> should be loaded transitively from registry-common
-      <groupId>jakarta.xml.bind</groupId>
-      <artifactId>jakarta.xml.bind-api</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>com.sun.xml.bind</groupId>
-      <artifactId>jaxb-impl</artifactId>
-    </dependency>
-    <dependency> should be loaded transitively
-      <groupId>jakarta.activation</groupId>
-      <artifactId>jakarta.activation-api</artifactId>
-    </dependency-->
   </dependencies>
 
   <build>
