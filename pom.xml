@@ -164,6 +164,22 @@
         <type>pom</type>
         <scope>import</scope>
       </dependency>
+      <!-- three (3) artifacts for complete configuration parsing -->
+      <dependency>
+        <groupId>jakarta.xml.bind</groupId>
+        <artifactId>jakarta.xml.bind-api</artifactId>
+        <version>4.0.4</version>
+      </dependency>
+      <dependency>
+        <groupId>com.sun.xml.bind</groupId>
+        <artifactId>jaxb-impl</artifactId>
+        <version>4.0.9</version>
+      </dependency>
+      <!-- dependency> should be loaded transitively
+        <groupId>jakarta.activation</groupId>
+        <artifactId>jakarta.activation-api</artifactId>
+        <version>2.1.4</version>
+      </dependency-->
     </dependencies>
   </dependencyManagement>
   <build>
