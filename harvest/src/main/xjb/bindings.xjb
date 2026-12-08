@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jaxb:bindings xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb"
+               xmlns:xs="http://w3.org"
+               version="3.0">
+  <jaxb:bindings scd="x-schema::tns" xmlns:tns="http://pds.nasa.gov/pds4/pds/v1">
+    <jaxb:schemaBindings>
+      <jaxb:package name="gov.nasa.pds.harvest.binding.pds"/>
+    </jaxb:schemaBindings>
+  </jaxb:bindings>
+  <jaxb:bindings scd="x-schema::tns" xmlns:tns="http://pds.nasa.gov/pds4/ops/v1">
+    <jaxb:schemaBindings>
+      <jaxb:package name="gov.nasa.pds.harvest.binding.ops"/>
+    </jaxb:schemaBindings>
+  </jaxb:bindings>
+</jaxb:bindings>
