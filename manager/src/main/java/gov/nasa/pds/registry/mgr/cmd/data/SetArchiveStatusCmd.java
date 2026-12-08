@@ -15,6 +15,7 @@ import gov.nasa.pds.registry.common.es.service.ProductService;
 import gov.nasa.pds.registry.common.meta.Metadata;
 import gov.nasa.pds.registry.common.util.ArchiveStatus;
 import gov.nasa.pds.registry.common.util.CloseUtils;
+import gov.nasa.pds.registry.common.util.LidVidUtils;
 import gov.nasa.pds.registry.mgr.RegistryUpdateException;
 import gov.nasa.pds.registry.mgr.cmd.CliCommand;
 
@@ -50,8 +51,9 @@ public class SetArchiveStatusCmd implements CliCommand {
         String status = getStatus(cmdLine);
 
         String lidvid = cmdLine.getOptionValue("lidvid"), pid = cmdLine.getOptionValue("packageId");
-        if(lidvid == null && pid == null) throw new Exception("Missing required parameter '-lidvid' or '-packageId");
-        if (lidvid != null && pid != null) throw new Exception("Specify just one of '-lidvid' or '-packageId'");
+        if(lidvid == null && pid == null) throw new IllegalArgumentException("Missing required parameter '-lidvid' or '-packageId");
+        if (lidvid != null && pid != null) throw new IllegalArgumentException("Specify just one of '-lidvid' or '-packageId'");
+        if (!LidVidUtils.isLidVid(lidvid)) throw new IllegalArgumentException("The LIDVID given does not appear to contain a version of the form ::M.N");
         RestClient client = null;
         
         try
