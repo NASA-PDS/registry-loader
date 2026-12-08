@@ -1,6 +1,6 @@
 # Changelog
 
-## [«unknown»](https://github.com/NASA-PDS/registry-loader/tree/«unknown») (2026-11-23)
+## [«unknown»](https://github.com/NASA-PDS/registry-loader/tree/«unknown») (2026-12-08)
 
 [Full Changelog](https://github.com/NASA-PDS/registry-loader/compare/v1.3.2...«unknown»)
 
@@ -12,6 +12,7 @@
 **Defects:**
 
 - Harvest does not normalize some PDS4 date fields, causing OpenSearch date parse failures \(e.g. 2012-05-21Z\) [\#179](https://github.com/NASA-PDS/registry-loader/issues/179) [[s.high](https://github.com/NASA-PDS/registry-loader/labels/s.high)]
+- DataLoader does not retry with exponential backoff on 'maximum OCU capacity reached' and read timeout errors [\#174](https://github.com/NASA-PDS/registry-loader/issues/174)
 - Changing archive status with a package ID reports "could not be updated" after a successful update [\#169](https://github.com/NASA-PDS/registry-loader/issues/169) [[s.medium](https://github.com/NASA-PDS/registry-loader/labels/s.medium)]
 - PDS4\_PDS\_1K00 is not found [\#160](https://github.com/NASA-PDS/registry-loader/issues/160) [[s.low](https://github.com/NASA-PDS/registry-loader/labels/s.low)]
 - which LDD was used for lucy.leisa::1.0 [\#158](https://github.com/NASA-PDS/registry-loader/issues/158) [[s.medium](https://github.com/NASA-PDS/registry-loader/labels/s.medium)]
