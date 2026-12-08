@@ -30,6 +30,7 @@
 
 **Other closed issues:**
 
+- Harvest should write bundles and collections after all other products in a run [\#187](https://github.com/NASA-PDS/registry-loader/issues/187)
 - Upgrade to Java 21, Java 17 is EOL [\#148](https://github.com/NASA-PDS/registry-loader/issues/148)
 - Build Cucumber + HTTP mock test harness for registry-loader with initial test coverage [\#140](https://github.com/NASA-PDS/registry-loader/issues/140)
 - Evaluate and select HTTP mock and Cucumber BDD framework for registry-loader integration tests [\#139](https://github.com/NASA-PDS/registry-loader/issues/139)
