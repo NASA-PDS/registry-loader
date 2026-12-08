@@ -189,6 +189,16 @@
           </execution>
         </executions>
       </plugin>
+      <!-- Unit tests that run the Harvest command read the data type mapping from HARVEST_HOME -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <environmentVariables>
+            <HARVEST_HOME>${project.basedir}/src/main/resources</HARVEST_HOME>
+          </environmentVariables>
+        </configuration>
+      </plugin>
       <!-- Disable Site for now -->
       <plugin>
         <artifactId>maven-site-plugin</artifactId>
