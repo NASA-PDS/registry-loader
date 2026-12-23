@@ -231,8 +231,9 @@ public class FileMetadataExtractor {
 
     if (refRules != null) {
       for (FileRefRule rule : refRules) {
-        if (filePath.startsWith(rule.prefix)) {
-          filePath = rule.replacement + filePath.substring(rule.prefix.length());
+        String prefix = toUriPath(rule.prefix);
+        if (filePath.startsWith(prefix)) {
+          filePath = rule.replacement + filePath.substring(prefix.length());
           String protocol = filePath.substring(0, filePath.indexOf(':') + 3); // include :// as part
                                                                               // of protocol
           String body = filePath.substring(protocol.length());
@@ -245,6 +246,24 @@ public class FileMetadataExtractor {
     }
 
     return filePath;
+  }
+
+  /**
+   * Convert a Windows path prefix to the form returned by <code>file.toURI().getPath()</code>, e.g.,
+   * "C:\data" and "C:/data" become "/C:/data". Other prefixes are returned unchanged.
+   * 
+   * @param prefix a path prefix as written in the configuration file
+   * @return a prefix that can be compared with a URI path
+   */
+  static String toUriPath(String prefix) {
+    if (prefix.matches("[A-Za-z]:[\\\\/].*")) {
+      return "/" + prefix.replace('\\', '/');
+    }
+    // Network share, e.g., \\server\share
+    if (prefix.startsWith("\\\\")) {
+      return prefix.replace('\\', '/');
+    }
+    return prefix;
   }
 
   private String getMimeType(File file) throws IOException {
