@@ -191,6 +191,13 @@ public class RegistryManagerCli
     private boolean runCommand()
     {
         try {
+          if (command instanceof DeleteDataCmd deleteData) {
+            DeleteDataCmd.validateOptions(cmdLine);
+            if (cmdLine.hasOption("help")) {
+              deleteData.printHelp();
+              return true;
+            }
+          }
           if (this.checkVersion()) {
             command.run(cmdLine);
           } else {
@@ -341,6 +348,8 @@ public class RegistryManagerCli
         bld = Option.builder("lidvid").hasArg().argName("id");
         options.addOption(bld.build());
 
+        // Keep -lid recognizable so Commons CLI cannot interpret it as -l with value "id".
+        // DeleteDataCmd rejects it before any registry access.
         bld = Option.builder("lid").hasArg().argName("id");
         options.addOption(bld.build());
 

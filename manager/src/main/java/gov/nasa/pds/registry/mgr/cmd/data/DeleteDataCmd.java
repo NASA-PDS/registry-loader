@@ -14,13 +14,14 @@ import gov.nasa.pds.registry.mgr.cmd.CliCommand;
 
 /**
  * A CLI command to delete records from registry index in Elasticsearch.
- * Records can be deleted by LIDVID, LID, PackageID. All records can also be deleted. 
+ * Select records by LIDVID or package ID.
  * 
  * @author karpenko
  */
 public class DeleteDataCmd implements CliCommand
 {
     private static final Logger log = LogManager.getLogger(DeleteDataCmd.class);
+    private static final String LIDVID_OPTION = "lidvid";
 
     /**
      * Constructor
@@ -33,6 +34,7 @@ public class DeleteDataCmd implements CliCommand
     @Override
     public void run(CommandLine cmdLine) throws Exception
     {
+        validateOptions(cmdLine);
         if(cmdLine.hasOption("help"))
         {
             printHelp();
@@ -73,20 +75,48 @@ public class DeleteDataCmd implements CliCommand
     }
 
 
+    /**
+     * Validate the delete-data selectors before checking the registry version or opening a client.
+     * @param cmdLine parsed command line parameters
+     * @throws IllegalArgumentException if the delete-data selectors are invalid
+     */
+    public static void validateOptions(CommandLine cmdLine)
+    {
+        for(String option : new String[] {"lid", "all"})
+        {
+            if(cmdLine.hasOption(option))
+            {
+                throw new IllegalArgumentException("Unrecognized option: -" + option);
+            }
+        }
+
+        boolean byLidVid = cmdLine.hasOption(LIDVID_OPTION);
+        boolean byPackageId = cmdLine.hasOption("packageId");
+        if(byLidVid && byPackageId)
+        {
+            throw new IllegalArgumentException("Only one of the following options may be used: -lidvid, -packageId");
+        }
+        if(!byLidVid && !byPackageId && !cmdLine.hasOption("help"))
+        {
+            throw new IllegalArgumentException("One of the following options is required: -lidvid, -packageId");
+        }
+    }
+
     private void deleteByQuery(String indexName, long numDeleted)
     {
         log.info("Deleted {} document(s) from {} index", numDeleted, indexName);
     }
 
     /**
-     * Build Elasticsearch query to delete records.
-     * Records can be deleted by LIDVID, LID, PackageID. All records can also be deleted.
-     * @param cmdLine
+     * Build the registry and product reference queries for the selected LIDVID or package ID.
+     * @param cmdLine parsed command line parameters
+     * @param regQuery registry delete query
+     * @param refsQuery product reference delete query
      * @throws IllegalArgumentException when neither -lidvid nor -packageId options are provided
      */
     private void buildEsQuery(CommandLine cmdLine, Request.DeleteByQuery regQuery, Request.DeleteByQuery refsQuery)
     {
-        String id = cmdLine.getOptionValue("lidvid");
+        String id = cmdLine.getOptionValue(LIDVID_OPTION);
         if(id != null)
         {
             regQuery.createFilterQuery("lidvid", id);
@@ -115,9 +145,7 @@ public class DeleteDataCmd implements CliCommand
         System.out.println();
         System.out.println("Required parameters, one of:");
         System.out.println("  -lidvid <id>      Delete data by lidvid");
-        System.out.println("  -lid <id>         Delete data by lid");
-        System.out.println("  -packageId <id>   Delete data by package id"); 
-        System.out.println("  -all              Delete all data");
+        System.out.println("  -packageId <id>   Delete data by package id");
         System.out.println();
     }
 
