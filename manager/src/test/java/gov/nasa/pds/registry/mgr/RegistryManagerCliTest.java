@@ -73,7 +73,8 @@ class RegistryManagerCliTest {
     CommandLine line =
         parseSharedOptions(
             "-all", "-lidvid", SAMPLE_ID, "-registry", registryLocation(), "-auth", authLocation());
-    var error = assertThrows(IllegalArgumentException.class, () -> new DeleteDataCmd().run(line));
+    var command = new DeleteDataCmd();
+    var error = assertThrows(IllegalArgumentException.class, () -> command.run(line));
     assertEquals("Unrecognized option: -all", error.getMessage());
   }
 

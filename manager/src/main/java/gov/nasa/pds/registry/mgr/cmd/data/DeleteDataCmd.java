@@ -21,6 +21,7 @@ import gov.nasa.pds.registry.mgr.cmd.CliCommand;
 public class DeleteDataCmd implements CliCommand
 {
     private static final Logger log = LogManager.getLogger(DeleteDataCmd.class);
+    private static final String LIDVID_OPTION = "lidvid";
 
     /**
      * Constructor
@@ -89,7 +90,7 @@ public class DeleteDataCmd implements CliCommand
             }
         }
 
-        boolean byLidVid = cmdLine.hasOption("lidvid");
+        boolean byLidVid = cmdLine.hasOption(LIDVID_OPTION);
         boolean byPackageId = cmdLine.hasOption("packageId");
         if(byLidVid && byPackageId)
         {
@@ -115,7 +116,7 @@ public class DeleteDataCmd implements CliCommand
      */
     private void buildEsQuery(CommandLine cmdLine, Request.DeleteByQuery regQuery, Request.DeleteByQuery refsQuery)
     {
-        String id = cmdLine.getOptionValue("lidvid");
+        String id = cmdLine.getOptionValue(LIDVID_OPTION);
         if(id != null)
         {
             regQuery.createFilterQuery("lidvid", id);
