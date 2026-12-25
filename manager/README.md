@@ -10,6 +10,14 @@ The [Planetary Data System](https://pds.nasa.gov/) Registry Manager provides fun
 The documentation for the latest release of the PDS Registry (of which this software is a component)—including release notes, installation, and operation—is online at https://nasa-pds.github.io/registry/.
 
 
+### Delete data selectors
+
+Run `registry-manager delete-data -help` to list the supported selectors. A delete
+requires exactly one selector: `-lidvid <id>` for a specific LIDVID or
+`-packageId <id>` for a Harvest package. The command rejects `-lid` and `-all`
+before connecting to a registry.
+
+
 ## Build
 
 The software can be compiled and built with the `mvn compile` command but in order to create the JAR file, you must execute the `mvn compile jar:jar` command.
